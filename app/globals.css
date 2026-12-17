@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --color-ink: #1c1c1c;
+  --color-coal: #2b2b2b;
+  --color-stone: #6b6b6b;
+  --color-line: #e4e1db;
+  --color-paper: #f6f4f0;
+  --color-ember: #e0641c;
+  --color-ember-dark: #b94e12;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink antialiased; }
+::selection { background: var(--color-ember); color: white; }
+
+.container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+.eyebrow { @apply font-display text-xs font-bold uppercase tracking-[0.18em] text-ember; }
+.h-display { @apply font-display font-extrabold tracking-tight text-ink; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.dash-flow { stroke-dasharray: 6 8; animation: flow 2.4s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -28; } }
